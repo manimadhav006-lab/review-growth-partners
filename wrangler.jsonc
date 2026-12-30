@@ -39,5 +39,35 @@
       "binding": "CERTIFICATES_DB",
       "database_id": "7d9e7fca-8884-4e9c-828f-0ad5651a1616"
     }
-  ]
+  ],
+  "previews": {
+    "vars": {
+      "ENQUIRY_FROM_EMAIL": "preview@example.invalid",
+      "ENQUIRY_TO_EMAIL": "preview@example.invalid"
+    },
+    "ratelimits": [
+      {
+        "simple": {
+          "limit": 5,
+          "period": 60
+        },
+        "namespace_id": "1003",
+        "name": "ENQUIRY_RATE_LIMITER"
+      },
+      {
+        "simple": {
+          "limit": 15,
+          "period": 60
+        },
+        "namespace_id": "1004",
+        "name": "CERT_RATE_LIMITER"
+      }
+    ],
+    "d1_databases": [
+      {
+        "binding": "CERTIFICATES_DB",
+        "database_id": "719977db-0af5-4d89-b8bc-d5eac5983daf"
+      }
+    ]
+  }
 }
