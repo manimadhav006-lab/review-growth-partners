@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   Rocket,
+  ShieldCheck,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import {
@@ -148,6 +149,7 @@ export function HomePage() {
                   View our work
                   <ArrowDown className="w-4 h-4 text-rgp-teal-ink" aria-hidden="true" />
                 </Link>
+                <Link to="/verify" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#2563EB] bg-[#2563EB]/10 text-rgp-cyan-ink font-bold text-sm sm:text-base hover:bg-[#2563EB] hover:text-white transition whitespace-nowrap"><ShieldCheck className="w-5 h-5" aria-hidden="true" /> Verify Certificate</Link>
               </div>
 
               <HandSmiley className="hidden sm:block w-11 h-11 text-rgp-lime-ink absolute right-4 bottom-2 animate-float-slower" />
@@ -561,3 +563,4 @@ export function HomePage() {
     </>
   );
 }
+
