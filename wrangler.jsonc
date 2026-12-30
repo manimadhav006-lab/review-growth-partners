@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "review-growth-partners",
   "compatibility_date": "2026-12-23",
   "workers_dev": true,
@@ -23,6 +23,21 @@
         "limit": 5,
         "period": 60
       }
+    },
+    {
+      "simple": {
+        "limit": 15,
+        "period": 60
+      },
+      "namespace_id": "1002",
+      "name": "CERT_RATE_LIMITER"
+    }
+  ],
+  "d1_databases": [
+    {
+      "database_name": "rgp-certificates",
+      "binding": "CERTIFICATES_DB",
+      "database_id": "7d9e7fca-8884-4e9c-828f-0ad5651a1616"
     }
   ]
 }
