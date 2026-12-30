@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, ShieldCheck, X } from 'lucide-react';
 import { COMPANY_CONFIG } from '../data/company';
 import { SERVICES } from '../data/services';
 import { ThemeToggle } from './ThemeToggle';
@@ -128,7 +128,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Primary Navigation (xl breakpoint prevents crowding with long FAQ label) */}
-          <nav className="hidden xl:flex items-center gap-5 2xl:gap-7 text-[14px] font-semibold tracking-wide" aria-label="Primary Navigation">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[14px] font-semibold tracking-wide" aria-label="Primary Navigation">
             <Link to="/" className={navLinkClass(pathname === '/')}>
               Home
               <NavBrushUnderline active={pathname === '/'} />
@@ -212,6 +212,7 @@ export function Navbar() {
 
           {/* Actions: single ThemeToggle (always visible on mobile & desktop) + CTA + Menu */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <Link to="/verify" aria-current={isActive("/verify") ? "page" : undefined} className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-full border border-[#2563EB] text-rgp-cyan-ink hover:bg-[#2563EB] hover:text-white font-bold text-xs whitespace-nowrap transition"><ShieldCheck className="w-4 h-4" aria-hidden="true" /> Verify Certificate</Link>
             <ThemeToggle />
 
             <Link
@@ -256,6 +257,7 @@ export function Navbar() {
                 { label: 'Blog & Insights', to: '/blog' },
                 { label: 'Frequently Asked Questions', to: '/faq' },
                 { label: 'Contact Us', to: '/contact' },
+                { label: 'Verify Certificate', to: '/verify' },
               ].map((item) => (
                 <Link
                   key={item.to}
@@ -299,3 +301,4 @@ export function Navbar() {
     </>
   );
 }
+
