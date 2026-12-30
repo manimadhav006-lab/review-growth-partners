@@ -19,6 +19,7 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { FaqPage } from './pages/FaqPage';
 import { ThankYouPage } from './pages/ThankYouPage';
+import { VerifyCertificatePage, CertificateAdminPage } from './pages/CertificatePages';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function ScrollManager() {
@@ -87,6 +88,8 @@ export default function App() {
                 <Route path="/faq" element={<FaqPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
+                <Route path="/verify" element={<VerifyCertificatePage />} />
+                <Route path="/admin/certificates" element={<CertificateAdminPage />} />
                 <Route path="/thank-you" element={<ThankYouPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
@@ -98,3 +101,4 @@ export default function App() {
     </ThemeProvider>
   );
 }
+

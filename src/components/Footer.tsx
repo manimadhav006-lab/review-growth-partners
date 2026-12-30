@@ -65,6 +65,7 @@ export function Footer() {
               <li><Link to="/portfolio" className="hover:text-rgp-primary transition">Portfolio</Link></li>
               <li><Link to="/process" className="hover:text-rgp-primary transition">Our Process</Link></li>
               <li><Link to="/blog" className="hover:text-rgp-primary transition">Blog &amp; Insights</Link></li>
+              <li><Link to="/verify" className="hover:text-rgp-primary transition">Verify Certificate</Link></li>
               <li><Link to="/faq" className="hover:text-rgp-primary transition">FAQ</Link></li>
             </ul>
           </div>
@@ -132,3 +133,4 @@ export function Footer() {
     </footer>
   );
 }
+

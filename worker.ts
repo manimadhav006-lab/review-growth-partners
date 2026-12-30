@@ -1,4 +1,7 @@
+import { handleCertificates } from './certificates';
+import { createCloudCertificates, type CertD1 } from './certificates-cloud';
 interface Env {
+  CERTIFICATES_DB?: CertD1; CERT_ADMIN_PASSWORD?: string; CERT_SIGNING_KEY?: string; CERT_RATE_LIMITER?: { limit(input: {key:string}): Promise<{success:boolean}> };
   ASSETS: { fetch(request: Request): Promise<Response> };
   ENQUIRY_RATE_LIMITER: { limit(input: { key: string }): Promise<{ success: boolean }> };
   RESEND_API_KEY?: string;
@@ -35,6 +38,10 @@ async function readBody(request: Request): Promise<Record<string, unknown>> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/certificates/')) {
+      if (!env.CERTIFICATES_DB || !env.CERT_RATE_LIMITER) return json({error:'Certificate service is not configured.'},503);
+      return handleCertificates(request, {store:createCloudCertificates(env.CERTIFICATES_DB),password:env.CERT_ADMIN_PASSWORD,signingKey:env.CERT_SIGNING_KEY,rate:async key=>(await env.CERT_RATE_LIMITER!.limit({key})).success});
+    }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     if (url.pathname === '/api/health' && request.method === 'GET') {
       return json({ ok: true, service: 'Review Growth Partners API', emailProviderConfigured: configured(env) });
@@ -85,3 +92,5 @@ export default {
     }
   }
 };
+
+
